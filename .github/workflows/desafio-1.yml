@@ -23,3 +23,6 @@ jobs:
         run: |
           echo "Imagem informada: $IMAGEM"
           docker pull "$IMAGEM"
+
+      - name: Lista as imagens no runner
+        run: docker images
