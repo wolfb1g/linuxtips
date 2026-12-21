@@ -1,0 +1,25 @@
+name: Desafio 01 - Docker no GitHub Actions
+run-name: Desafio 01 - ${{ inputs.imagem }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      imagem:
+        description: "Imagem Docker no formato imagem:tag"
+        required: true
+        default: "alpine:latest"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    env:
+      IMAGEM: ${{ inputs.imagem }}
+    steps:
+      - name: Baixa a imagem
+        run: |
+          echo "Imagem informada: $IMAGEM"
+          docker pull "$IMAGEM"
