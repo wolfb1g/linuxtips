@@ -1,0 +1,18 @@
+name: Big
+
+on:
+  push: 
+    branches:
+      - main
+
+jobs:
+  bigjobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confere versao do ubuntu
+        run: cat /etc/os-release
+
+      - name: Exibir mensagem
+        run: echo "Estou fazendo o curso de Github actions"
+
+        
