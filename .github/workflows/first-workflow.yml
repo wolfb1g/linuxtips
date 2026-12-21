@@ -1,9 +1,7 @@
 name: Big
 
 on:
-  push: 
-    branches:
-      - main
+  workflow_dispatch:
 
 jobs:
   bigjobs:
